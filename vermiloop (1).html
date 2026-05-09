@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VermiLoop – تقنية الدود للمستقبل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald-dark: #0d2818;
+    --emerald: #1a4a2e;
+    --emerald-mid: #2d6a4f;
+    --emerald-light: #40916c;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #9a7a34;
+    --white: #f8f9f4;
+    --off-white: #eef2eb;
+    --gray: #a8b5a0;
+    --danger: #c0392b;
+    --warn: #e67e22;
+    --ideal: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--emerald-dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── BRAND NAME FIX ─── */
+  .brand-name {
+    direction: ltr;
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--emerald-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(13,40,24,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .worm-icon {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 50% 50% 50% 30%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 0 16px rgba(201,168,76,0.4);
+    animation: wriggle 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes wriggle {
+    0%,100% { border-radius: 50% 50% 50% 30%; transform: rotate(-5deg); }
+    50%      { border-radius: 30% 50% 50% 50%; transform: rotate(5deg); }
+  }
+
+  .nav-logo .brand-name {
+    font-size: 1.55rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(201,168,76,0.35);
+  }
+
+  .nav-links {
+    display: flex; gap: 1.8rem; list-style: none;
+    direction: rtl;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: color .25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; right: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width .25s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 20% 50%, rgba(64,145,108,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 30%, rgba(201,168,76,0.08) 0%, transparent 65%),
+      linear-gradient(160deg, #0d2818 0%, #0a1f11 60%, #0d2818 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 860px;
+    padding: 2rem;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-title .brand-name { color: var(--gold); font-size: 1.1em; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gray); max-width: 600px; margin: 0 auto 2.5rem;
+    line-height: 1.9;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.9s 0.6s ease both;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--emerald-dark);
+    border: none; padding: 14px 36px; border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(248,249,244,0.3);
+    padding: 14px 36px; border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px; overflow: hidden;
+    max-width: 900px; margin: 0 auto;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .stat-cell {
+    background: rgba(13,40,24,0.9);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .stat-num { font-size: 2rem; font-weight: 900; color: var(--gold); display: block; }
+  .stat-lbl { font-size: 0.78rem; color: var(--gray); margin-top: 4px; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 6rem 2rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-tag::before {
+    content: ''; width: 28px; height: 2px; background: var(--gold);
+  }
+
+  h2.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900; margin-bottom: 1rem; line-height: 1.3;
+  }
+
+  .section-desc {
+    color: var(--gray); font-size: 1rem; line-height: 1.9;
+    max-width: 650px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: rgba(26,74,46,0.12); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    margin-top: 3rem;
+  }
+
+  .about-img-wrap {
+    position: relative;
+    border-radius: 20px; overflow: hidden;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .about-img-wrap .placeholder-art {
+    font-size: 5rem; opacity: 0.4;
+  }
+
+  .about-img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,40,24,0.6), transparent);
+  }
+
+  .feature-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+
+  .feat-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0; margin-top: 2px;
+  }
+
+  /* ─── FOUNDER ─── */
+  #founder { background: linear-gradient(160deg, rgba(26,74,46,0.2), rgba(13,40,24,0.8)); }
+
+  .founder-card {
+    display: flex; align-items: center; gap: 3rem;
+    background: rgba(26,74,46,0.15);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 24px; padding: 3rem;
+    margin-top: 3rem;
+    position: relative; overflow: hidden;
+  }
+
+  .founder-card::before {
+    content: '"';
+    position: absolute; top: -20px; left: 30px;
+    font-size: 12rem; color: rgba(201,168,76,0.06);
+    font-family: 'Playfair Display', serif; line-height: 1;
+  }
+
+  .founder-photo {
+    flex-shrink: 0;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--emerald-mid), var(--emerald-dark));
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    box-shadow: 0 0 40px rgba(201,168,76,0.2);
+    position: relative; z-index: 1;
+  }
+
+  .founder-info { flex: 1; position: relative; z-index: 1; }
+
+  .founder-role {
+    color: var(--gold); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.08em; margin-bottom: 0.5rem;
+  }
+
+  .founder-name {
+    font-size: 2rem; font-weight: 900; margin-bottom: 1rem;
+  }
+
+  .founder-quote {
+    color: var(--gray); line-height: 1.9; font-size: 1rem;
+    border-right: 3px solid var(--gold);
+    padding-right: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  /* ─── CALCULATOR ─── */
+  #calculator { background: var(--emerald-dark); }
+
+  .calc-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 2.5rem; margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding-bottom: 0;
+  }
+
+  .calc-tab {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-bottom: none;
+    color: var(--gray); padding: 10px 22px;
+    border-radius: 8px 8px 0 0;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+
+  .calc-tab.active, .calc-tab:hover {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .calc-panel {
+    display: none;
+    background: rgba(26,74,46,0.1);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 0 12px 12px 12px;
+    padding: 2rem;
+    animation: fadeIn .3s ease;
+  }
+
+  .calc-panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+
+  .calc-field label {
+    display: block; font-size: 0.8rem; font-weight: 700;
+    color: var(--gold-light); margin-bottom: 8px;
+  }
+
+  .calc-field input, .calc-field select {
+    width: 100%; padding: 12px 14px;
+    background: rgba(13,40,24,0.8);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    color: var(--white); font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem; outline: none;
+    transition: border-color .2s;
+    direction: rtl;
+  }
+
+  .calc-field input:focus, .calc-field select:focus {
+    border-color: var(--gold);
+  }
+
+  .calc-field select option { background: var(--emerald-dark); }
+
+  .calc-btn {
+    margin-top: 1.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--emerald-dark);
+    border: none; padding: 13px 32px; border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,168,76,0.35); }
+
+  .calc-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(64,145,108,0.1);
+    border: 1px solid rgba(64,145,108,0.3);
+    border-radius: 12px;
+    display: none;
+  }
+
+  .calc-result.show { display: block; animation: fadeIn .3s ease; }
+  .result-title { font-size: 0.8rem; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; }
+  .result-value { font-size: 1.6rem; font-weight: 900; color: var(--white); }
+  .result-sub { font-size: 0.85rem; color: var(--gray); margin-top: 4px; }
+
+  /* ENV MONITOR */
+  .env-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .env-gauge {
+    background: rgba(13,40,24,0.6);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px; padding: 1.5rem;
+    text-align: center;
+  }
+
+  .gauge-label { font-size: 0.85rem; color: var(--gray); margin-bottom: 0.5rem; }
+  .gauge-value { font-size: 2.8rem; font-weight: 900; margin: 0.5rem 0; }
+  .gauge-status {
+    display: inline-block; padding: 4px 16px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 700;
+  }
+
+  .status-ideal { background: rgba(39,174,96,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+  .status-warn  { background: rgba(230,126,34,0.2); color: #f39c12; border: 1px solid rgba(243,156,18,0.3); }
+  .status-danger{ background: rgba(192,57,43,0.2);  color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
+
+  input[type="range"] {
+    -webkit-appearance: none; width: 100%; height: 6px;
+    border-radius: 3px; background: rgba(201,168,76,0.15);
+    outline: none; margin: 12px 0;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--gold); cursor: pointer;
+    box-shadow: 0 0 10px rgba(201,168,76,0.4);
+  }
+
+  /* ─── GUIDE ─── */
+  #guide { background: rgba(26,74,46,0.08); }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .step-card {
+    background: rgba(26,74,46,0.15);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px; padding: 1.8rem;
+    position: relative; overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+
+  .step-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.4); }
+
+  .step-num {
+    font-size: 3rem; font-weight: 900;
+    color: rgba(201,168,76,0.15);
+    position: absolute; top: 10px; left: 16px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--gold-light); }
+  .step-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.8; }
+
+  /* ─── COMPARISON TABLE ─── */
+  #comparison { background: var(--emerald-dark); }
+
+  .comp-table-wrap {
+    overflow-x: auto; margin-top: 3rem;
+    border-radius: 16px; border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .comp-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .comp-table th {
+    background: rgba(201,168,76,0.12);
+    color: var(--gold); padding: 16px 20px;
+    font-weight: 700; text-align: right;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .comp-table th.brand-col {
+    background: rgba(201,168,76,0.2);
+    color: var(--gold-light);
+  }
+
+  .comp-table td {
+    padding: 14px 20px; text-align: right;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    color: var(--gray);
+  }
+
+  .comp-table tr:last-child td { border-bottom: none; }
+
+  .comp-table tr:hover td { background: rgba(26,74,46,0.2); }
+
+  .badge-green {
+    background: rgba(39,174,96,0.2); color: #2ecc71;
+    padding: 3px 10px; border-radius: 50px; font-size: 0.78rem; font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge-red {
+    background: rgba(192,57,43,0.15); color: #e74c3c;
+    padding: 3px 10px; border-radius: 50px; font-size: 0.78rem; font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .comp-table td.brand-col { color: var(--white); font-weight: 600; }
+
+  /* ─── INNOVATION ─── */
+  #innovation {
+    background: linear-gradient(135deg, #0d2818 0%, #1a3d20 50%, #0d2818 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .innov-bg-circle {
+    position: absolute; width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  .innov-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center; margin-top: 3rem;
+  }
+
+  .innov-card {
+    background: rgba(26,74,46,0.18);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px; padding: 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .innov-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .innov-title { font-size: 1.3rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.7rem; }
+  .innov-text { color: var(--gray); line-height: 1.9; font-size: 0.92rem; }
+
+  .innov-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;
+  }
+
+  .innov-stat {
+    background: rgba(13,40,24,0.5); border-radius: 12px;
+    padding: 1rem; text-align: center;
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .innov-stat .num { font-size: 1.6rem; font-weight: 900; color: var(--gold); }
+  .innov-stat .lbl { font-size: 0.75rem; color: var(--gray); margin-top: 3px; }
+
+  /* ─── PRICING ─── */
+  #pricing { background: rgba(26,74,46,0.08); }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .price-card {
+    background: rgba(26,74,46,0.12);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px; padding: 2.2rem;
+    position: relative; overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+  }
+
+  .price-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+
+  .price-card.featured {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .price-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--gold); color: var(--emerald-dark);
+    font-size: 0.7rem; font-weight: 700; padding: 3px 12px;
+    border-radius: 50px;
+  }
+
+  .price-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .price-name { font-size: 1.1rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.3rem; }
+  .price-desc { font-size: 0.82rem; color: var(--gray); margin-bottom: 1.5rem; line-height: 1.7; }
+
+  .price-amount {
+    font-size: 2.2rem; font-weight: 900; color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .price-amount span { font-size: 0.9rem; color: var(--gray); font-weight: 400; }
+
+  .price-features { list-style: none; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .price-features li {
+    font-size: 0.85rem; color: var(--gray);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .price-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+
+  /* ─── CONTACT / CTA ─── */
+  #contact {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+    text-align: center;
+  }
+
+  .contact-card {
+    background: rgba(13,40,24,0.5);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 24px; padding: 4rem 2rem;
+    max-width: 700px; margin: 3rem auto 0;
+    position: relative; overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at center, rgba(201,168,76,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin-top: 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 13px 16px;
+    background: rgba(13,40,24,0.7);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    color: var(--white); font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem; outline: none; resize: none;
+    direction: rtl; transition: border-color .2s;
+  }
+
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050f0a;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  footer .brand-name { color: var(--gold); font-size: 1.3rem; }
+  footer p { color: var(--gray); font-size: 0.82rem; margin-top: 0.7rem; line-height: 1.8; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .about-grid, .innov-grid, .env-grid { grid-template-columns: 1fr; }
+    .founder-card { flex-direction: column; text-align: center; }
+    .founder-quote { border-right: none; border-top: 3px solid var(--gold); padding-right: 0; padding-top: 1rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .innov-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav>
+  <a href="#hero" class="nav-logo" style="direction:ltr;">
+    <div class="worm-icon">🪱</div>
+    <span class="brand-name">VermiLoop</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#calculator">الحاسبة</a></li>
+    <li><a href="#guide">الزراعة</a></li>
+    <li><a href="#comparison">المقارنة</a></li>
+    <li><a href="#innovation">الابتكار</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌱 مستقبل الزراعة العضوية في مصر</div>
+    <h1 class="hero-title">
+      أهلاً بك في<br>
+      <span class="brand-name">VermiLoop</span>
+    </h1>
+    <p class="hero-sub">
+      منظومة متكاملة لزراعة الديدان وإنتاج السماد العضوي الفائق الجودة.
+      نجمع بين التكنولوجيا الزراعية الذكية والاستدامة البيئية لتحقيق إنتاجية لا مثيل لها.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-gold" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">
+        🧮 جرّب الحاسبة الذكية
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">
+        تعلّم الزراعة بالديدان
+      </button>
+    </div>
+    <br><br>
+    <div class="stats-row">
+      <div class="stat-cell">
+        <span class="stat-num">20%</span>
+        <div class="stat-lbl">زيادة في الإنتاجية</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">30%</span>
+        <div class="stat-lbl">توفير في استهلاك المياه</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">100%</span>
+        <div class="stat-lbl">عضوي طبيعي</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">12</span>
+        <div class="stat-lbl">نوع تربة مدعوم</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">من نحن</div>
+    <h2 class="section-title">ثورة خضراء تحت السطح</h2>
+    <p class="section-desc">
+      <span class="brand-name">VermiLoop</span> مشروع مصري رائد يوظّف قوة الطبيعة — الديدان الأرضية — لتحويل المخلفات العضوية إلى سماد فائق الجودة يُغنّي التربة ويحمي البيئة.
+    </p>
+    <div class="about-grid reveal">
+      <div>
+        <ul class="feature-list">
+          <li>
+            <div class="feat-icon">🔬</div>
+            <div>
+              <strong>تقنية متقدمة</strong>
+              <p style="color:var(--gray);font-size:0.85rem;margin-top:4px;line-height:1.7;">نستخدم أنظمة مراقبة بيئية دقيقة لضمان ظروف مثالية لنمو الديدان وإنتاج السماد.</p>
+            </div>
+          </li>
+          <li>
+            <div class="feat-icon">🌿</div>
+            <div>
+              <strong>سماد عضوي فائق الجودة</strong>
+              <p style="color:var(--gray);font-size:0.85rem;margin-top:4px;line-height:1.7;">كاسترات الديدان غنية بالنيتروجين والفوسفور والبوتاسيوم وتحفّز النمو بشكل طبيعي.</p>
+            </div>
+          </li>
+          <li>
+            <div class="feat-icon">♻️</div>
+            <div>
+              <strong>اقتصاد دائري</strong>
+              <p style="color:var(--gray);font-size:0.85rem;margin-top:4px;line-height:1.7;">نحوّل مخلفات المطابخ والمزارع إلى ثروة حقيقية، مقلّلين الهدر وزيادةً الربحية.</p>
+            </div>
+          </li>
+          <li>
+            <div class="feat-icon">🐟</div>
+            <div>
+              <strong>بروتين الديدان لأعلاف الأسماك</strong>
+              <p style="color:var(--gray);font-size:0.85rem;margin-top:4px;line-height:1.7;">ابتكار فريد يحوّل الديدان إلى مصدر بروتين طبيعي عالي القيمة لتغذية أسماك الاستزراع.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="about-img-wrap">
+        <div class="placeholder-art">🪱</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOUNDER ═══════ -->
+<section id="founder">
+  <div class="section-inner">
+    <div class="section-tag">القيادة</div>
+    <h2 class="section-title">المؤسس والمدير التنفيذي</h2>
+    <div class="founder-card reveal">
+      <div class="founder-photo">👩‍💼</div>
+      <div class="founder-info">
+        <div class="founder-role">المؤسسة والمديرة التنفيذية — <span class="brand-name" style="font-size:0.85rem;">VermiLoop</span></div>
+        <div class="founder-name">مريم أسامة عبادة</div>
+        <p style="color:var(--gray);font-size:0.9rem;line-height:1.8;">خبيرة في الزراعة المستدامة والاقتصاد الدائري، تؤمن بأن الحل الأمثل للأزمة الغذائية يبدأ من باطن الأرض.</p>
+        <div class="founder-quote">
+          "آمنتُ أن في كل دودة أرضية صغيرة إمكاناً هائلاً لتحويل النفايات إلى نعمة، وتحويل الأرض القاحلة إلى حديقة خضراء مثمرة."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CALCULATOR ═══════ -->
+<section id="calculator">
+  <div class="section-inner">
+    <div class="section-tag">الحاسبة الذكية</div>
+    <h2 class="section-title">محرك <span class="brand-name" style="font-size:1em;">VermiLoop</span> الحسابي</h2>
+    <p class="section-desc">أدخل بياناتك وستحصل على توصيات دقيقة مخصصة لمزرعتك.</p>
+
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="switchTab('worm-density', this)">🪱 كثافة الديدان</button>
+      <button class="calc-tab" onclick="switchTab('fertilizer', this)">🌱 السماد حسب التربة</button>
+      <button class="calc-tab" onclick="switchTab('environment', this)">🌡️ المراقبة البيئية</button>
+      <button class="calc-tab" onclick="switchTab('yield', this)">📊 منطق الإنتاجية</button>
+    </div>
+
+    <!-- TAB 1: Worm Density -->
+    <div class="calc-panel active" id="tab-worm-density">
+      <h3 style="color:var(--gold-light);margin-bottom:1.5rem;font-size:1.1rem;">حساب الديدان المطلوبة لمساحتك</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>المساحة (رقم)</label>
+          <input type="number" id="wd-area" placeholder="مثال: 5" min="0">
+        </div>
+        <div class="calc-field">
+          <label>وحدة المساحة</label>
+          <select id="wd-unit">
+            <option value="m2">متر مربع</option>
+            <option value="feddan">فدان (4200 م²)</option>
+            <option value="qirat">قيراط (175 م²)</option>
+            <option value="hectare">هكتار (10000 م²)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>نوع الاستخدام</label>
+          <select id="wd-use">
+            <option value="compost">إنتاج سماد</option>
+            <option value="protein">إنتاج بروتين</option>
+            <option value="mixed">مختلط</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcWormDensity()">احسب الآن</button>
+      <div class="calc-result" id="wd-result">
+        <div class="result-title">إجمالي الديدان المطلوبة</div>
+        <div class="result-value" id="wd-val">—</div>
+        <div class="result-sub" id="wd-sub">—</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Fertilizer -->
+    <div class="calc-panel" id="tab-fertilizer">
+      <h3 style="color:var(--gold-light);margin-bottom:1.5rem;font-size:1.1rem;">السماد الموصى به حسب نوع التربة والمساحة</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>نوع التربة</label>
+          <select id="fert-soil">
+            <option value="sandy">رملية (Sandy)</option>
+            <option value="clay">طينية (Clay)</option>
+            <option value="loamy">طميية (Loamy)</option>
+            <option value="silt">غرينية (Silt)</option>
+            <option value="sandy-clay">رملية طينية (Sandy-Clay)</option>
+            <option value="clay-loam">طينية طميية (Clay-Loam)</option>
+            <option value="sandy-loam">رملية طميية (Sandy-Loam)</option>
+            <option value="silty-clay">غرينية طينية (Silty-Clay)</option>
+            <option value="silty-loam">غرينية طميية (Silty-Loam)</option>
+            <option value="peat">خثية (Peat)</option>
+            <option value="chalky">جيرية (Chalky)</option>
+            <option value="saline">ملحية (Saline)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>المساحة (رقم)</label>
+          <input type="number" id="fert-area" placeholder="مثال: 2" min="0">
+        </div>
+        <div class="calc-field">
+          <label>وحدة المساحة</label>
+          <select id="fert-unit">
+            <option value="feddan">فدان</option>
+            <option value="genzir">جنزير (م² 1000)</option>
+            <option value="qirat">قيراط</option>
+            <option value="m2">متر مربع</option>
+            <option value="hectare">هكتار</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcFertilizer()">احسب التوصيات</button>
+      <div class="calc-result" id="fert-result">
+        <div class="result-title">كمية السماد الموصى بها</div>
+        <div class="result-value" id="fert-val">—</div>
+        <div class="result-sub" id="fert-sub">—</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Environment -->
+    <div class="calc-panel" id="tab-environment">
+      <h3 style="color:var(--gold-light);margin-bottom:1.5rem;font-size:1.1rem;">مراقبة الظروف البيئية لمزرعة الديدان</h3>
+      <div class="env-grid">
+        <div class="env-gauge">
+          <div class="gauge-label">🌡️ درجة الحرارة</div>
+          <div class="gauge-value" id="temp-val" style="color:var(--gold);">20°C</div>
+          <input type="range" id="temp-slider" min="0" max="50" value="20" oninput="updateEnv()">
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--gray);">
+            <span>0°C</span><span>50°C</span>
+          </div>
+          <div class="gauge-status status-ideal" id="temp-status">مثالي ✓</div>
+          <p id="temp-advice" style="font-size:0.8rem;color:var(--gray);margin-top:0.7rem;line-height:1.7;">النطاق المثالي: 15–25°C</p>
+        </div>
+        <div class="env-gauge">
+          <div class="gauge-label">💧 نسبة الرطوبة</div>
+          <div class="gauge-value" id="hum-val" style="color:var(--emerald-light);">70%</div>
+          <input type="range" id="hum-slider" min="0" max="100" value="70" oninput="updateEnv()">
+          <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--gray);">
+            <span>0%</span><span>100%</span>
+          </div>
+          <div class="gauge-status status-ideal" id="hum-status">مثالي ✓</div>
+          <p id="hum-advice" style="font-size:0.8rem;color:var(--gray);margin-top:0.7rem;line-height:1.7;">النطاق المثالي: 60–80%</p>
+        </div>
+      </div>
+      <div class="calc-result show" id="env-overall" style="margin-top:1.5rem;">
+        <div class="result-title">التقييم العام للبيئة</div>
+        <div class="result-value" id="env-overall-val">ظروف ممتازة 🌟</div>
+        <div class="result-sub" id="env-overall-sub">كلا العاملين في النطاق المثالي. الإنتاج على أعلى مستوى.</div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Yield -->
+    <div class="calc-panel" id="tab-yield">
+      <h3 style="color:var(--gold-light);margin-bottom:1.5rem;font-size:1.1rem;">منطق الإنتاجية والتغذية</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;flex-wrap:wrap;">
+        <div>
+          <h4 style="color:var(--gold-light);margin-bottom:1rem;font-size:0.95rem;">🌿 كمية الطعام ← السماد المتوقع</h4>
+          <div class="calc-field">
+            <label>كمية المخلفات العضوية (كجم/يوم)</label>
+            <input type="number" id="feed-in" placeholder="مثال: 10" min="0">
+          </div>
+          <button class="calc-btn" style="margin-top:1rem;" onclick="calcCompost()">احسب السماد</button>
+          <div class="calc-result" id="compost-result" style="margin-top:1rem;">
+            <div class="result-title">السماد المتوقع (شهرياً)</div>
+            <div class="result-value" id="compost-val">—</div>
+            <div class="result-sub" id="compost-sub">—</div>
+          </div>
+        </div>
+        <div>
+          <h4 style="color:var(--gold-light);margin-bottom:1rem;font-size:0.95rem;">🪱 وزن الديدان ← الغذاء اليومي</h4>
+          <div class="calc-field">
+            <label>وزن قطيع الديدان (كجم)</label>
+            <input type="number" id="worm-weight" placeholder="مثال: 5" min="0">
+          </div>
+          <button class="calc-btn" style="margin-top:1rem;" onclick="calcDailyFeed()">احسب التغذية</button>
+          <div class="calc-result" id="feed-result" style="margin-top:1rem;">
+            <div class="result-title">الطعام اليومي المطلوب</div>
+            <div class="result-value" id="feed-val">—</div>
+            <div class="result-sub" id="feed-sub">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ GUIDE ═══════ -->
+<section id="guide">
+  <div class="section-inner">
+    <div class="section-tag">دليل الزراعة</div>
+    <h2 class="section-title">خطوات زراعة الديدان الاحترافية</h2>
+    <p class="section-desc">اتّبع هذا الدليل المفصّل لإنشاء مزرعة ديدان ناجحة من الصفر.</p>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">📦</div>
+        <div class="step-title">إعداد الحاوية</div>
+        <div class="step-desc">اختر حاوية بلاستيكية أو خشبية داكنة اللون بعمق 30–45 سم مع ثقوب تهوية وصرف. يُنصح بأبعاد 60×40 سم لكل 1000 دودة.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon">🌾</div>
+        <div class="step-title">تحضير الفراش</div>
+        <div class="step-desc">أضف طبقة (10–15 سم) من الورق المجزّأ أو قش الأرز أو بيت بيض مبلل. حافظ على رطوبة 70–80% لضمان بيئة ناعمة للديدان.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon">🪱</div>
+        <div class="step-title">إضافة الديدان</div>
+        <div class="step-desc">استخدم ديدان Eisenia fetida (الحمراء المتموجة). ابدأ بـ 500–1000 دودة لكل متر مربع، وأضفها مساءً حين تكون الإضاءة منخفضة.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">04</div>
+        <div class="step-icon">🍌</div>
+        <div class="step-title">التغذية الصحيحة</div>
+        <div class="step-desc">قدّم قشور الفواكه والخضروات وبقايا القهوة والورق. تجنّب اللحوم والمنتجات الحيوانية والبصل والثوم. أطعم الديدان بمقدار نصف وزنها يومياً.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">05</div>
+        <div class="step-icon">🌡️</div>
+        <div class="step-title">المراقبة البيئية</div>
+        <div class="step-desc">حافظ على درجة حرارة 15–25°C ورطوبة 60–80%. تجنّب الضوء المباشر. راقب الحاوية أسبوعياً وهوّدها عند الحاجة.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">06</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">حصاد السماد</div>
+        <div class="step-desc">بعد 60–90 يوماً، سيتحوّل الفراش إلى كاسترات داكنة. افصل الديدان بإضاءة قوية واحصد السماد للاستخدام الفوري أو التعبئة.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ COMPARISON ═══════ -->
+<section id="comparison">
+  <div class="section-inner">
+    <div class="section-tag">مقارنة علمية</div>
+    <h2 class="section-title">
+      سماد <span class="brand-name" style="font-size:0.9em;">VermiLoop</span> مقابل الأسمدة الكيميائية
+    </h2>
+    <p class="section-desc">البيانات تتحدث: الطبيعة تتفوّق على المصنع في كل الأبعاد.</p>
+    <div class="comp-table-wrap reveal">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>المعيار</th>
+            <th class="brand-col">سماد <span class="brand-name" style="font-size:0.85rem;">VermiLoop</span> 🌿</th>
+            <th>الأسمدة الكيميائية ⚗️</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>زيادة الإنتاجية</td>
+            <td class="brand-col"><span class="badge-green">+20% محققة</span></td>
+            <td><span class="badge-red">غير مستدامة على المدى البعيد</span></td>
+          </tr>
+          <tr>
+            <td>توفير المياه</td>
+            <td class="brand-col"><span class="badge-green">توفير 30% مياه ري</span></td>
+            <td><span class="badge-red">لا توفير – يزيد التبخر</span></td>
+          </tr>
+          <tr>
+            <td>صحة التربة</td>
+            <td class="brand-col"><span class="badge-green">يُحسّن بنية التربة</span></td>
+            <td><span class="badge-red">يُدمّر الميكروبيوم</span></td>
+          </tr>
+          <tr>
+            <td>مدة التأثير</td>
+            <td class="brand-col"><span class="badge-green">3–5 سنوات</span></td>
+            <td><span class="badge-red">موسم واحد فقط</span></td>
+          </tr>
+          <tr>
+            <td>أثر بيئي</td>
+            <td class="brand-col"><span class="badge-green">صفر انبعاثات ضارة</span></td>
+            <td><span class="badge-red">تلوّث مياه جوفية</span></td>
+          </tr>
+          <tr>
+            <td>سلامة الغذاء</td>
+            <td class="brand-col"><span class="badge-green">آمن 100% – لا متبقيات</span></td>
+            <td><span class="badge-red">متبقيات كيميائية في المحصول</span></td>
+          </tr>
+          <tr>
+            <td>تحفيز الكائنات الدقيقة</td>
+            <td class="brand-col"><span class="badge-green">يزيد النشاط البيولوجي</span></td>
+            <td><span class="badge-red">يقتل الكائنات النافعة</span></td>
+          </tr>
+          <tr>
+            <td>التكلفة طويلة المدى</td>
+            <td class="brand-col"><span class="badge-green">منخفضة جداً</span></td>
+            <td><span class="badge-red">متصاعدة مع إدمان التربة</span></td>
+          </tr>
+          <tr>
+            <td>توافر NPK</td>
+            <td class="brand-col"><span class="badge-green">متوازن وبطيء الإطلاق</span></td>
+            <td>سريع لكن غير متوازن</td>
+          </tr>
+          <tr>
+            <td>درجة pH</td>
+            <td class="brand-col"><span class="badge-green">يُعدّل pH تلقائياً</span></td>
+            <td><span class="badge-red">يُحمّض التربة بالتدريج</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INNOVATION ═══════ -->
+<section id="innovation">
+  <div class="innov-bg-circle"></div>
+  <div class="section-inner" style="position:relative;z-index:1;">
+    <div class="section-tag">ابتكار حصري</div>
+    <h2 class="section-title">بروتين الديدان في أعلاف الأسماك</h2>
+    <p class="section-desc">
+      مشروع <span class="brand-name">VermiLoop</span> يتخطى السماد ليقدّم ابتكاراً يُغيّر قواعد اللعبة في قطاع الاستزراع السمكي.
+    </p>
+    <div class="innov-grid reveal">
+      <div>
+        <div class="innov-card">
+          <div class="innov-icon">🐟</div>
+          <div class="innov-title">مصدر بروتين طبيعي مستدام</div>
+          <div class="innov-text">
+            تُعدّ الديدان الأرضية مصدراً غنياً بالبروتين يصل إلى 70% من وزنها الجاف، مع محتوى عالٍ من الأحماض الأمينية الأساسية وأحماض أوميغا-3. هذا يجعلها بديلاً مثالياً لمسحوق السمك المستورد في تغذية أسماك البلطي والقاروص وغيرها.
+          </div>
+          <div class="innov-stats">
+            <div class="innov-stat"><div class="num">70%</div><div class="lbl">بروتين في الوزن الجاف</div></div>
+            <div class="innov-stat"><div class="num">15+</div><div class="lbl">حمض أميني أساسي</div></div>
+            <div class="innov-stat"><div class="num">40%</div><div class="lbl">توفير في تكلفة الأعلاف</div></div>
+            <div class="innov-stat"><div class="num">2×</div><div class="lbl">تضاعف الكتلة خلال شهر</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+        <div class="innov-card">
+          <div class="innov-icon">⚡</div>
+          <div class="innov-title">منظومة متكاملة: أسماك + ديدان + نباتات</div>
+          <div class="innov-text">
+            الأكوابونيك المعزّز: فضلات الأسماك → غذاء للديدان → كاسترات تُسمّد النباتات → قصاصات النباتات → غذاء للديدان مجدداً. دورة إنتاجية مغلقة بصفر هدر.
+          </div>
+        </div>
+        <div class="innov-card">
+          <div class="innov-icon">🏭</div>
+          <div class="innov-title">قابلية التوسّع الصناعي</div>
+          <div class="innov-text">
+            يمكن إنتاج مسحوق الديدان المجفّفة على نطاق واسع وتعبئته وتسويقه لمزارع الأسماك التجارية كبديل محلي مستدام لمسحوق السمك المستورد.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PRICING ═══════ -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-tag">الأسعار</div>
+    <h2 class="section-title">منتجات <span class="brand-name" style="font-size:0.9em;">VermiLoop</span></h2>
+    <p class="section-desc">جودة مضمونة، أسعار تنافسية، خدمة ما بعد البيع احترافية.</p>
+    <div class="pricing-grid reveal">
+
+      <div class="price-card">
+        <div class="price-icon">🪱</div>
+        <div class="price-name">ديدان التسميد</div>
+        <div class="price-desc">ديدان Eisenia fetida حيّة بصحة مضمونة. مثالية للبدء في التسميد الحيوي والاستزراع.</div>
+        <div class="price-amount">120 <span>ج.م / كجم</span></div>
+        <ul class="price-features">
+          <li>ديدان بالغة نشطة</li>
+          <li>معبّأة في وسط غذائي مناسب</li>
+          <li>ضمان الحيوية 72 ساعة</li>
+          <li>دليل تربية مجاني</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;">طلب الآن</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">الأكثر طلباً</div>
+        <div class="price-icon">🌿</div>
+        <div class="price-name">سماد فيرميكومبوست</div>
+        <div class="price-desc">كاسترات الديدان الخالصة — جاهزة للاستخدام الفوري في أي نوع تربة أو محصول.</div>
+        <div class="price-amount">85 <span>ج.م / كجم</span></div>
+        <ul class="price-features">
+          <li>نسبة NPK عالية ومتوازنة</li>
+          <li>يُحسّن بنية التربة فورياً</li>
+          <li>آمن للأطفال والحيوانات</li>
+          <li>يرفع الإنتاجية 20%+</li>
+          <li>متوفر بالجملة والقطاعي</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;">طلب الآن</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">💧</div>
+        <div class="price-name">شاي الديدان السائل</div>
+        <div class="price-desc">مستخلص سائل من كاسترات الديدان للرش على الأوراق وتغذية الجذور مباشرة.</div>
+        <div class="price-amount">60 <span>ج.م / لتر</span></div>
+        <ul class="price-features">
+          <li>يُعزّز مناعة النبات</li>
+          <li>يُسرّع النمو الخضري</li>
+          <li>يقاوم الأمراض الفطرية</li>
+          <li>يُخفّف 1:20 بالماء</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;">طلب الآن</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🐟</div>
+        <div class="price-name">مسحوق بروتين الديدان</div>
+        <div class="price-desc">مسحوق ديدان مجفّف عالي البروتين مخصص لتغذية أسماك الاستزراع السمكي.</div>
+        <div class="price-amount">200 <span>ج.م / كجم</span></div>
+        <ul class="price-features">
+          <li>بروتين 65–70% من الوزن الجاف</li>
+          <li>أحماض أمينية كاملة</li>
+          <li>مناسب لكل أنواع الأسماك</li>
+          <li>تحليل معملي مرفق</li>
+        </ul>
+        <button class="btn-gold" style="width:100%;">طلب الآن</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">تواصل معنا</div>
+    <h2 class="section-title" style="text-align:center;">ابدأ رحلتك مع <span class="brand-name" style="font-size:0.9em;">VermiLoop</span></h2>
+    <p class="section-desc" style="margin:0 auto 0;text-align:center;">فريقنا جاهز لمساعدتك في بناء مزرعة الديدان المثالية لاحتياجاتك.</p>
+    <div class="contact-card">
+      <div class="contact-form">
+        <input type="text" placeholder="اسمك الكريم">
+        <input type="email" placeholder="بريدك الإلكتروني" style="direction:ltr;text-align:right;">
+        <input type="tel" placeholder="رقم هاتفك" style="direction:ltr;text-align:right;">
+        <select style="width:100%;padding:13px 16px;background:rgba(13,40,24,0.7);border:1px solid rgba(201,168,76,0.2);border-radius:10px;color:var(--gray);font-family:'Cairo',sans-serif;font-size:0.95rem;outline:none;direction:rtl;">
+          <option value="">الخدمة المطلوبة</option>
+          <option>شراء ديدان</option>
+          <option>شراء سماد فيرميكومبوست</option>
+          <option>شراء مسحوق البروتين</option>
+          <option>استشارة زراعية</option>
+          <option>شراكة تجارية</option>
+        </select>
+        <textarea rows="4" placeholder="رسالتك أو تفاصيل طلبك..."></textarea>
+        <button class="btn-gold" style="width:100%;font-size:1.05rem;padding:16px;">إرسال الطلب 🌱</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div style="direction:ltr;display:inline-block;">
+    <span class="brand-name">VermiLoop</span>
+  </div>
+  <p>© 2025 جميع الحقوق محفوظة · مصر · مريم أسامة عبادة</p>
+  <p style="margin-top:0.4rem;">نبني مستقبلاً أخضر، دودة واحدة في كل مرة 🪱</p>
+</footer>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+// ─── TAB SWITCHING ───
+function switchTab(id, btn) {
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── UNIT CONVERSION ───
+function toM2(value, unit) {
+  const factors = { m2: 1, feddan: 4200, qirat: 175, hectare: 10000, genzir: 1000 };
+  return value * (factors[unit] || 1);
+}
+
+// ─── WORM DENSITY ───
+function calcWormDensity() {
+  const area = parseFloat(document.getElementById('wd-area').value);
+  const unit = document.getElementById('wd-unit').value;
+  const useType = document.getElementById('wd-use').value;
+  if (!area || area <= 0) { alert('الرجاء إدخال مساحة صحيحة'); return; }
+
+  const m2 = toM2(area, unit);
+  // density: compost=1500/m², protein=2000/m², mixed=1750/m²
+  const densityMap = { compost: 1500, protein: 2000, mixed: 1750 };
+  const density = densityMap[useType];
+  const total = Math.round(m2 * density);
+  const kg = (total / 1000).toFixed(1);
+
+  const el = document.getElementById('wd-result');
+  document.getElementById('wd-val').textContent = total.toLocaleString('ar-EG') + ' دودة';
+  document.getElementById('wd-sub').textContent =
+    `ما يعادل ${kg} كجم من الديدان · للمساحة ${m2.toLocaleString('ar-EG')} م² · كثافة ${density.toLocaleString('ar-EG')} دودة/م²`;
+  el.classList.add('show');
+}
+
+// ─── FERTILIZER ───
+const soilData = {
+  sandy:       { base: 8,  note: 'التربة الرملية تحتاج جرعات أعلى نظراً لسرعة تصريف العناصر الغذائية.' },
+  clay:        { base: 4,  note: 'التربة الطينية تحتجز العناصر جيداً، فتكفيها جرعة أقل مع تحسين التهوية.' },
+  loamy:       { base: 5,  note: 'التربة الطميية مثالية — استجابة ممتازة للفيرميكومبوست.' },
+  silt:        { base: 5.5,note: 'التربة الغرينية تستجيب جيداً وتحتاج تحسين التصريف.' },
+  'sandy-clay':{ base: 6,  note: 'التربة الرملية الطينية تستفيد من الجرعة المتوسطة مع ري منتظم.' },
+  'clay-loam': { base: 4.5,note: 'التربة الطينية الطميية بحاجة لتحسين التهوية إلى جانب السماد.' },
+  'sandy-loam':{ base: 6.5,note: 'استجابة ممتازة مع الجرعة المتوسطة العالية.' },
+  'silty-clay':{ base: 4,  note: 'الجرعة الأقل كافية نظراً لاحتجاز التربة الجيد للعناصر.' },
+  'silty-loam':{ base: 5,  note: 'تربة خصبة بطبيعتها — السماد سيضاعف إنتاجيتها.' },
+  peat:        { base: 3,  note: 'التربة الخثية غنية بالمادة العضوية — جرعة صغيرة تكفي.' },
+  chalky:      { base: 7,  note: 'التربة الجيرية تحتاج سماداً أعلى لتعديل القلوية.' },
+  saline:      { base: 9,  note: 'التربة الملحية تحتاج جرعة مكثفة مع غسيل الأملاح بالري المكثف.' }
+};
+
+function calcFertilizer() {
+  const soil = document.getElementById('fert-soil').value;
+  const area = parseFloat(document.getElementById('fert-area').value);
+  const unit = document.getElementById('fert-unit').value;
+  if (!area || area <= 0) { alert('الرجاء إدخال مساحة صحيحة'); return; }
+
+  const m2 = toM2(area, unit);
+  const data = soilData[soil];
+  // base in ton/feddan → convert: 1 feddan = 4200 m²
+  const totalTons = (m2 / 4200) * data.base;
+  const totalKg = Math.round(totalTons * 1000);
+
+  const el = document.getElementById('fert-result');
+  document.getElementById('fert-val').textContent = totalKg.toLocaleString('ar-EG') + ' كجم سماد';
+  document.getElementById('fert-sub').textContent = `(${totalTons.toFixed(2)} طن) · ${data.note}`;
+  el.classList.add('show');
+}
+
+// ─── ENVIRONMENT MONITOR ───
+function updateEnv() {
+  const temp = parseInt(document.getElementById('temp-slider').value);
+  const hum  = parseInt(document.getElementById('hum-slider').value);
+
+  document.getElementById('temp-val').textContent = temp + '°C';
+  document.getElementById('hum-val').textContent  = hum + '%';
+
+  // TEMP status
+  let tStatus, tClass, tAdvice;
+  if (temp >= 15 && temp <= 25) {
+    tStatus = 'مثالي ✓'; tClass = 'status-ideal';
+    tAdvice = 'درجة الحرارة مثالية — الديدان نشطة وإنتاج السماد في أعلى مستوياته.';
+  } else if ((temp >= 10 && temp < 15) || (temp > 25 && temp <= 32)) {
+    tStatus = 'تحذير ⚠️'; tClass = 'status-warn';
+    tAdvice = temp < 15 ? 'برودة تُبطّئ الديدان. أضف عازل حراري أو انقل الحاوية لمكان أدفأ.'
+                        : 'حرارة مرتفعة. رطّب الفراش وهوّد المكان.';
+  } else {
+    tStatus = 'خطر 🔴'; tClass = 'status-danger';
+    tAdvice = temp < 10 ? 'برودة قاتلة! الديدان في خطر — أدفئ الحاوية فوراً.'
+                        : 'حرارة قاتلة! تجاوز 32°C يقتل الديدان — تبريد فوري ضروري.';
+  }
+
+  // HUM status
+  let hStatus, hClass, hAdvice;
+  if (hum >= 60 && hum <= 80) {
+    hStatus = 'مثالي ✓'; hClass = 'status-ideal';
+    hAdvice = 'رطوبة مثالية — الفراش طري وجاهز للإنتاج.';
+  } else if ((hum >= 50 && hum < 60) || (hum > 80 && hum <= 90)) {
+    hStatus = 'تحذير ⚠️'; hClass = 'status-warn';
+    hAdvice = hum < 60 ? 'جفاف متوسط. رطّب الفراش بالرش الخفيف.'
+                       : 'رطوبة مرتفعة. تحسين التهوية ضروري لمنع التعفّن.';
+  } else {
+    hStatus = 'خطر 🔴'; hClass = 'status-danger';
+    hAdvice = hum < 50 ? 'جفاف شديد! الديدان تجف — ري فوري ضروري.'
+                       : 'غرق! التربة مشبعة — صرف فوري لمنع نفوق الديدان.';
+  }
+
+  const tEl = document.getElementById('temp-status');
+  tEl.textContent = tStatus; tEl.className = 'gauge-status ' + tClass;
+  document.getElementById('temp-advice').textContent = tAdvice;
+
+  const hEl = document.getElementById('hum-status');
+  hEl.textContent = hStatus; hEl.className = 'gauge-status ' + hClass;
+  document.getElementById('hum-advice').textContent = hAdvice;
+
+  // Overall
+  const isIdeal = (tClass === 'status-ideal' && hClass === 'status-ideal');
+  const isDanger = (tClass === 'status-danger' || hClass === 'status-danger');
+  let overallVal, overallSub;
+  if (isIdeal) {
+    overallVal = 'ظروف ممتازة 🌟';
+    overallSub = 'كلا العاملين في النطاق المثالي. إنتاج السماد على أعلى مستوى.';
+  } else if (isDanger) {
+    overallVal = 'ظروف خطيرة 🚨';
+    overallSub = 'تدخّل فوري مطلوب! الديدان في خطر حقيقي.';
+  } else {
+    overallVal = 'ظروف مقبولة ⚠️';
+    overallSub = 'يمكن الاستمرار لكن يُنصح بالتحسين للحصول على أفضل إنتاجية.';
+  }
+  document.getElementById('env-overall-val').textContent = overallVal;
+  document.getElementById('env-overall-sub').textContent = overallSub;
+}
+
+// ─── YIELD / COMPOST ───
+function calcCompost() {
+  const feed = parseFloat(document.getElementById('feed-in').value);
+  if (!feed || feed <= 0) { alert('الرجاء إدخال كمية الطعام'); return; }
+  // Roughly: 1 kg organic waste → 0.35 kg vermicompost (35% conversion)
+  const dailyCompost = feed * 0.35;
+  const monthlyCompost = (dailyCompost * 30).toFixed(1);
+  const el = document.getElementById('compost-result');
+  document.getElementById('compost-val').textContent = monthlyCompost + ' كجم / شهر';
+  document.getElementById('compost-sub').textContent =
+    `يومياً: ${dailyCompost.toFixed(2)} كجم · معدل التحويل: 35% · استخلاص مائي إضافي 15%`;
+  el.classList.add('show');
+}
+
+function calcDailyFeed() {
+  const weight = parseFloat(document.getElementById('worm-weight').value);
+  if (!weight || weight <= 0) { alert('الرجاء إدخال وزن الديدان'); return; }
+  // Worms eat roughly 50–100% of their body weight per day; use 70% as midpoint
+  const feedKg = (weight * 0.7).toFixed(2);
+  const el = document.getElementById('feed-result');
+  document.getElementById('feed-val').textContent = feedKg + ' كجم / يوم';
+  document.getElementById('feed-sub').textContent =
+    `بمعدل 70% من وزن الكتلة يومياً · يُفضّل التقديم في جرعتين صباحاً ومساءً`;
+  el.classList.add('show');
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Init env display
+updateEnv();
+</script>
+</body>
+</html>
